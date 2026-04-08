@@ -1,0 +1,53 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
+
+export default function Calculator() {
+  const [input, setInput] = useState("");
+
+  const handleClick = (value) => {
+    setInput(input + value);
+  };
+
+  const calculate = () => {
+    try {
+      setInput(eval(input).toString());
+    } catch {
+      setInput("Error");
+    }
+  };
+
+  const clear = () => setInput("");
+
+  return (
+    <div className="flex items-center justify-center min-h-screen bg-gray-100">
+      <Card className="w-80 p-4 shadow-xl rounded-2xl">
+        <CardContent>
+          <div className="mb-4 p-3 bg-black text-white text-right rounded-xl text-xl">
+            {input || "0"}
+          </div>
+
+          <div className="grid grid-cols-4 gap-2">
+            {["7","8","9","/",
+              "4","5","6","*",
+              "1","2","3","-",
+              "0",".","=","+"]
+              .map((btn) => (
+                <Button
+                  key={btn}
+                  onClick={() => btn === "=" ? calculate() : handleClick(btn)}
+                  className="text-lg p-4"
+                >
+                  {btn}
+                </Button>
+              ))}
+
+            <Button onClick={clear} className="col-span-4 bg-red-500 text-white">
+              Clear
+            </Button>
+          </div>
+        </CardContent>
+      </Card>
+    </div>
+  );
+}
